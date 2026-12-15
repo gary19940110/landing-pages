@@ -87,6 +87,24 @@ timesec = f'''<!-- 買時間 -->
 </section>
 '''
 rep('<!-- 3. 地標 -->', timesec + '<!-- 3. 地標 -->')
+
+# 完工實拍（阿正帶看影片截圖）
+slides = "".join(f'<div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/{f}.webp" alt="{t}完工實拍"></div><p class="cap"><b>{t}</b>{d}｜完工實拍</p></div>' for f, t, d in CFG["real_photos"])
+realsec = f'''<!-- 完工實拍 -->
+<section class="sec dark real">
+<div class="wrap">
+<div class="eyebrow">Real Photos</div>
+<h2 class="h2">不是渲染圖，<br>是阿正現場拍的</h2>
+<p class="lead">先建後售的好處：房子已經蓋好，您看到的就是交屋的樣子。</p>
+<div class="car" data-cards data-auto="3500">
+<div class="track cards">{slides}</div>
+<div class="car-foot"><div class="dots"></div><div class="count"></div></div>
+</div>
+<div class="actions" style="justify-content:center"><a class="btn" href="#quick" data-track="cta_real">{CFG["offer_short"]} <span class="arr">→</span></a></div>
+</div>
+</section>
+'''
+rep('<!-- 3. 地標 -->', realsec + '<!-- 3. 地標 -->')
 rep('<p>4,080 萬起・5–6 房<br>邀請您走進完工實景裡細細感受。</p>',
     '<p>最後 1 戶廣告價・5–6 房<br>邀請您走進完工實景裡細細感受。</p>')
 rep('<li><b>4,080萬起</b><span>總價</span></li>', '<li><b>3 字頭</b><span>近期成交</span></li>')
@@ -104,7 +122,7 @@ rep('data-track="cta_form">索取廣告價資料 <span class="arr">→</span></b
 
 # ---------- 表單：加看屋時段、LINE ID、防灌水欄 ----------
 rep('<input type="email" name="email" placeholder="Email（選填）" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">',
-    '<select name="when" aria-label="方便看屋的時段"><option value="">方便看屋的時段（選填）</option><option>平日白天</option><option>平日晚上</option><option>週末假日</option><option>先電話聊聊</option></select>\n'
+    '<select name="when" class="empty" onchange="this.classList.toggle(\'empty\',!this.value)" aria-label="方便看屋的時段"><option value="">方便看屋的時段（選填）</option><option>平日白天</option><option>平日晚上</option><option>週末假日</option><option>先電話聊聊</option></select>\n'
     '<input type="text" name="lineid" placeholder="LINE ID（選填，方便傳資料給您）" autocapitalize="off" spellcheck="false">\n'
     '<input type="email" name="email" placeholder="Email（選填）" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">\n'
     '<input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">')
@@ -210,7 +228,9 @@ rex(r"window\.addEventListener\('load',function\(\)\{setTimeout\(function\(\)\{v
 # ---------- 新增樣式 ----------
 css = '''
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
-.contact select{color:#fff}.contact select:invalid,.contact select option[value=""]{color:rgba(255,255,255,.6)}
+.contact select{color:#fff}.contact select.empty{color:rgba(255,255,255,.6)}
+.real .cards .media img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.real .cap{color:var(--lt-sub)}.real .cap b{color:#fff}
 .form-alt{font-size:13px;color:var(--lt-sub);text-align:center}.form-alt a,.formnote a:not(.btn){color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
 .contact.done input,.contact.done select,.contact.done fieldset,.contact.done .consent,.contact.done button[type=submit]{display:none}
 .agent{background:var(--paper)}

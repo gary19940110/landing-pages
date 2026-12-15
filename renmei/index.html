@@ -654,7 +654,9 @@ details p{padding:0 21px 18px;margin-top:0}
 .last-tag{display:inline-block;margin:12px 0 0;padding:4px 12px;border:1px solid rgba(207,174,120,.7);color:var(--gold-hi,#cfae78);font-weight:700;font-size:13px;letter-spacing:.12em;background:transparent}
 
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
-.contact select{color:#fff}.contact select:invalid,.contact select option[value=""]{color:rgba(255,255,255,.6)}
+.contact select{color:#fff}.contact select.empty{color:rgba(255,255,255,.6)}
+.real .cards .media img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.real .cap{color:var(--lt-sub)}.real .cap b{color:#fff}
 .form-alt{font-size:13px;color:var(--lt-sub);text-align:center}.form-alt a,.formnote a:not(.btn){color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
 .contact.done input,.contact.done select,.contact.done fieldset,.contact.done .consent,.contact.done button[type=submit]{display:none}
 .agent{background:var(--paper)}
@@ -787,6 +789,19 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <p class="lead">孩子走路上學、傍晚去公園、週末逛百貨，都不用開車繞一大圈。每天省下的十幾分鐘，住十年就是好幾天的家庭時間。</p>
 <div class="time-grid"><div><b>8<small>分</small></b><span>走路・550 公尺</span><em>仁美國小</em></div><div><b>9<small>分</small></b><span>走路・700 公尺</span><em>823 紀念公園</em></div><div><b>6<small>分</small></b><span>開車・1.7 公里</span><em>漢神洲際購物廣場</em></div><div><b>9<small>分</small></b><span>開車・3.0 公里</span><em>捷運松竹站</em></div></div>
 <p class="note">Google 地圖實測（2026/12/15 傍晚尖峰時段），實際依路況而定</p>
+</div>
+</section>
+<!-- 完工實拍 -->
+<section class="sec dark real">
+<div class="wrap">
+<div class="eyebrow">Real Photos</div>
+<h2 class="h2">不是渲染圖，<br>是阿正現場拍的</h2>
+<p class="lead">先建後售的好處：房子已經蓋好，您看到的就是交屋的樣子。</p>
+<div class="car" data-cards data-auto="3500">
+<div class="track cards"><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-1.webp" alt="邊間雙面開窗完工實拍"></div><p class="cap"><b>邊間雙面開窗</b>窗戶開在兩面，白天不開燈也夠亮｜完工實拍</p></div><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-2.webp" alt="乾濕分離衛浴完工實拍"></div><p class="cap"><b>乾濕分離衛浴</b>玻璃淋浴間＋浴櫃，洗完澡地板不濕｜完工實拍</p></div><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-3.webp" alt="專屬露台完工實拍"></div><p class="cap"><b>專屬露台</b>曬衣、種花、放張椅子喝咖啡都夠用｜完工實拍</p></div><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-4.webp" alt="落地門通陽台完工實拍"></div><p class="cap"><b>落地門通陽台</b>每一層都有陽台，房間通風不悶｜完工實拍</p></div><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-5.webp" alt="INAX 衛浴設備完工實拍"></div><p class="cap"><b>INAX 衛浴設備</b>日本品牌衛浴，不是建商陽春款｜完工實拍</p></div><div class="slide"><div class="media"><img loading="lazy" decoding="async" width="900" height="1125" src="assets/real-6.webp" alt="方正房間完工實拍"></div><p class="cap"><b>方正房間</b>格局方正好擺家具，沒有畸零角｜完工實拍</p></div></div>
+<div class="car-foot"><div class="dots"></div><div class="count"></div></div>
+</div>
+<div class="actions" style="justify-content:center"><a class="btn" href="#quick" data-track="cta_real">免費拿廣告價＋格局圖 <span class="arr">→</span></a></div>
 </div>
 </section>
 <!-- 3. 地標 -->
@@ -971,7 +986,7 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <input type="text" name="name" placeholder="您的稱呼" autocomplete="name" required>
 <input type="tel" name="phone" placeholder="聯絡手機（09 開頭 10 碼）" inputmode="numeric" autocomplete="tel" maxlength="10" required>
 <p class="field-err" id="phoneErr" aria-live="polite"></p>
-<select name="when" aria-label="方便看屋的時段"><option value="">方便看屋的時段（選填）</option><option>平日白天</option><option>平日晚上</option><option>週末假日</option><option>先電話聊聊</option></select>
+<select name="when" class="empty" onchange="this.classList.toggle('empty',!this.value)" aria-label="方便看屋的時段"><option value="">方便看屋的時段（選填）</option><option>平日白天</option><option>平日晚上</option><option>週末假日</option><option>先電話聊聊</option></select>
 <input type="text" name="lineid" placeholder="LINE ID（選填，方便傳資料給您）" autocapitalize="off" spellcheck="false">
 <input type="email" name="email" placeholder="Email（選填）" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
 <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
