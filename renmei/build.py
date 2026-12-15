@@ -46,7 +46,47 @@ rex(r'<script>\s*\(function\(c,l,a,r,i\).*?</script><!-- Meta Pixel Code -->.*?<
     '(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.pixel);fbq("track","PageView");}else{delete window.fbq;}</script>')
 
 # ---------- 價格：照阿正導流策略不露表價 ----------
-rep('<span>4,080萬起</span>', '<span>近期成交 3 字頭</span>')
+# 首屏：跟影片同一句鉤子＋阿正入鏡
+rep('<h1 class="hero-title">仁美崇德・洲際漢神特區</h1>\n<p class="hero-line"><span>朝南雙拼電梯別墅</span><i></i><span>4,080萬起</span></p>\n</div>\n<a class="btn" href="#reserve" data-track="cta_hero">搶廣告價最後 1 戶 <span class="arr">→</span></a>',
+    '<p class="hero-kicker">仁美崇德・洲際漢神特區</p>\n<h1 class="hero-title">不用 4,080 萬！</h1>\n<p class="hero-line"><span>朝南雙拼電梯別墅</span><i></i><span>近期成交 3 字頭</span></p>\n</div>\n'
+    f'<a class="btn" href="#quick" data-track="cta_hero">{CFG["offer_short"]} <span class="arr">→</span></a>\n'
+    f'<a class="hero-agent" href="#agent" data-track="hero_agent"><img src="assets/agent.webp" alt="" width="48" height="48"><span><b>{CFG["agent_name"]} 帶您看</b><small>{CFG["agent_title"]}・最後 1 戶廣告戶</small></span></a>')
+
+# 快速表單（首屏下方，只問稱呼＋手機）
+quick = f'''<!-- 快速表單 -->
+<section class="sec dark quick" id="quick">
+<div class="wrap">
+<form id="quickForm" class="contact quick-card" novalidate>
+<p class="fh-tag">30 秒拿最後 1 戶廣告價</p>
+<p class="fh-sub">{CFG["offer_long"]}，阿正 24 小時內私訊／回電給您</p>
+<input type="text" name="name" placeholder="您的稱呼" autocomplete="name" required>
+<input type="tel" name="phone" placeholder="聯絡手機（09 開頭 10 碼）" inputmode="numeric" autocomplete="tel" maxlength="10" required>
+<input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<p class="field-err" id="qPhoneErr" aria-live="polite"></p>
+<button class="btn" type="submit" style="width:100%" data-track="cta_quick">{CFG["offer_short"]} <span class="arr">→</span></button>
+<p class="consent-note">送出即表示已閱讀並同意 <a href="#privacy" data-privacy>個資蒐集聲明</a></p>
+<p class="formnote" id="qNote" aria-live="polite"></p>
+<p class="form-alt">不想填表？<a href="{CFG["line_url"]}" target="_blank" rel="noopener" data-track="line_quick">加 LINE {CFG["line_id"]}</a>・<a href="tel:{CFG["tel"]}" data-track="tel_quick">撥 {CFG["tel_show"]}</a></p>
+</form>
+</div>
+</section>
+'''
+rep('<!-- 2. 地段 -->', quick + '<!-- 2. 地段 -->')
+
+# 買時間：Google 地圖實測
+tiles = "".join(f'<div><b>{m}<small>分</small></b><span>{how}・{d}</span><em>{t}</em></div>' for t, how, m, d in CFG["times"])
+timesec = f'''<!-- 買時間 -->
+<section class="sec paper times">
+<div class="wrap">
+<div class="eyebrow">Time Is The Luxury</div>
+<h2 class="h2">買這間，<br>其實是在買時間</h2>
+<p class="lead">{CFG["times_lead"]}</p>
+<div class="time-grid">{tiles}</div>
+<p class="note">{CFG["times_note"]}</p>
+</div>
+</section>
+'''
+rep('<!-- 3. 地標 -->', timesec + '<!-- 3. 地標 -->')
 rep('<p>4,080 萬起・5–6 房<br>邀請您走進完工實景裡細細感受。</p>',
     '<p>最後 1 戶廣告價・5–6 房<br>邀請您走進完工實景裡細細感受。</p>')
 rep('<li><b>4,080萬起</b><span>總價</span></li>', '<li><b>3 字頭</b><span>近期成交</span></li>')
@@ -55,6 +95,12 @@ rep('<p class="fh-tag">2027 新春換屋專案<br>廣告價 4,080 萬・最後 1
 rep('留下聯絡方式與合適的時段，由專員為您預留', '留下聯絡方式與合適的時段，由阿正為您預留')
 rep('歡迎向專員索取戶別價目表', '歡迎向阿正索取戶別價目表')
 rep('專員會在現場陪您逐條說明', '阿正會在現場陪您逐條說明')
+
+# ---------- 表單：少一步（預設都想了解、勾選框改說明字）＋誘因 ----------
+rep('<input type="radio" name="room" value="都想了解">', '<input type="radio" name="room" value="都想了解" checked>')
+rex(r'<label class="consent">.*?</label>\s*<p class="field-err" id="consentErr" aria-live="polite"></p>', '')
+rep('data-track="cta_form">索取廣告價資料 <span class="arr">→</span></button>',
+    f'data-track="cta_form">{CFG["offer_short"]} <span class="arr">→</span></button>\n<p class="consent-note">送出即表示已閱讀並同意 <a href="#privacy" data-privacy>個資蒐集聲明</a></p>')
 
 # ---------- 表單：加看屋時段、LINE ID、防灌水欄 ----------
 rep('<input type="email" name="email" placeholder="Email（選填）" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">',
@@ -127,6 +173,37 @@ rex(r"var eid = 'lead_'.*?document\.getElementById\('formNote'\)\.textContent = 
       note.innerHTML = '送出沒有成功，請再按一次，或直接 <a href="' + CFG.line_url + '" target="_blank" rel="noopener">加 LINE</a>／<a href="tel:' + CFG.tel + '">撥電話</a> 給阿正。';
     });""")
 
+# 快速表單送出
+rep('</body>', r'''<script>
+(function(){
+var f = document.getElementById('quickForm'); if (!f) return;
+var ph = f.querySelector('[name=phone]'), err = document.getElementById('qPhoneErr'), note = document.getElementById('qNote'), btn = f.querySelector('button[type=submit]');
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var nm = f.querySelector('[name=name]').value.trim(), v = ph.value.replace(/\D/g, ''); ph.value = v;
+  if (!nm) { err.textContent = '請留下您的稱呼'; f.querySelector('[name=name]').focus(); return; }
+  if (!/^09\d{8}$/.test(v)) { err.textContent = '請輸入 09 開頭的 10 碼手機號碼'; ph.classList.add('bad'); ph.focus(); return; }
+  err.textContent = ''; ph.classList.remove('bad');
+  var q = new URLSearchParams(location.search), eid = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+  var data = {project: CFG.project, event_id: eid, name: nm, phone: v, room: '快速表單', when: '', lineid: '', email: '', company: f.querySelector('[name=company]').value,
+    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', fbclid: q.get('fbclid') ? 'y' : '', ref: document.referrer.slice(0, 200), ua: navigator.userAgent.slice(0, 160)};
+  if (!CFG.endpoint) { note.textContent = '（測試模式：尚未接收件端）'; return; }
+  btn.disabled = true; note.textContent = '送出中…';
+  fetch(CFG.endpoint, {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) throw new Error('bad');
+      if (typeof track === 'function') track('generate_lead', {form: 'quick', event_id: eid});
+      if (typeof fbq === 'function') fbq('track', 'Lead', {content_name: CFG.project}, {eventID: eid});
+      f.classList.add('done');
+      note.innerHTML = '已收到！阿正會在 24 小時內與您聯繫。<br><a class="btn" style="margin-top:12px;width:100%" href="' + CFG.line_url + '" target="_blank" rel="noopener">加 LINE 先收資料 →</a>';
+    })
+    .catch(function(){ btn.disabled = false; note.innerHTML = '送出沒有成功，請再按一次，或直接 <a href="' + CFG.line_url + '" target="_blank" rel="noopener">加 LINE</a>／<a href="tel:' + CFG.tel + '">撥電話</a> 給阿正。'; });
+});
+})();
+</script>
+</body>''')
+
 # 拿掉原站的 Cloudflare 流量統計
 rex(r"window\.addEventListener\('load',function\(\)\{setTimeout\(function\(\)\{var s=document\.createElement\('script'\);s\.defer=1;s\.src='https://static\.cloudflareinsights\.com/beacon\.min\.js'.*?\},0\)\}\);", '')
 
@@ -154,6 +231,25 @@ css = '''
 .st-ic{flex:none;display:flex;align-items:center;justify-content:center;height:44px;min-width:56px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:#fff}
 .st-line{background:#06c755}.st-tel{background:rgba(255,255,255,.14)}
 .sticky .btn{flex:1!important;height:44px!important;min-height:44px!important;padding:0 12px!important;font-size:13px!important;letter-spacing:.06em!important;white-space:nowrap}
+.hero-kicker{font-size:clamp(14px,2vw,17px);letter-spacing:.2em;color:rgba(255,255,255,.88)}
+.hero.stack .hero-title{font-size:clamp(38px,9vw,64px)!important;font-weight:700!important;color:#ffe08a!important;letter-spacing:.04em!important;margin-top:4px!important}
+@media(max-width:767px){.hero.stack .hero-agent{order:3}}
+.hero-agent{order:5;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(20,40,29,.55);color:#fff;text-decoration:none;align-self:center}
+.hero-agent img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #e9d3a6}
+.hero-agent b{display:block;font-size:14px;letter-spacing:.06em}.hero-agent small{display:block;font-size:12px;color:#e9d3a6;letter-spacing:.04em}
+.hero-center{display:flex;flex-direction:column}
+.quick{padding:34px 0!important}
+.quick-card{max-width:520px;margin:0 auto}
+.quick-card .fh-tag{font-size:clamp(21px,5vw,26px)}
+.consent-note{font-size:12px;color:var(--lt-sub);text-align:center;margin-top:-2px}.consent-note a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+.contact.done .consent-note{display:none}
+.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:21px}
+.time-grid div{background:#fff;padding:18px 14px;border-top:3px solid var(--gold)}
+.time-grid b{display:block;font-family:"Noto Serif TC",serif;font-size:34px;color:var(--forest);line-height:1.1}
+.time-grid b small{font-size:.45em;margin-left:3px}
+.time-grid span{display:block;font-size:12px;color:var(--bronze);letter-spacing:.08em;margin-top:6px}
+.time-grid em{display:block;font-style:normal;font-size:15px;color:var(--ink);font-weight:700;margin-top:2px}
+@media(min-width:768px){.time-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:768px){.agent-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:55px}}
 '''
 rep('</style>', css + '</style>')

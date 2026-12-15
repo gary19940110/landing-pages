@@ -675,6 +675,25 @@ details p{padding:0 21px 18px;margin-top:0}
 .st-ic{flex:none;display:flex;align-items:center;justify-content:center;height:44px;min-width:56px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:#fff}
 .st-line{background:#06c755}.st-tel{background:rgba(255,255,255,.14)}
 .sticky .btn{flex:1!important;height:44px!important;min-height:44px!important;padding:0 12px!important;font-size:13px!important;letter-spacing:.06em!important;white-space:nowrap}
+.hero-kicker{font-size:clamp(14px,2vw,17px);letter-spacing:.2em;color:rgba(255,255,255,.88)}
+.hero.stack .hero-title{font-size:clamp(38px,9vw,64px)!important;font-weight:700!important;color:#ffe08a!important;letter-spacing:.04em!important;margin-top:4px!important}
+@media(max-width:767px){.hero.stack .hero-agent{order:3}}
+.hero-agent{order:5;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(20,40,29,.55);color:#fff;text-decoration:none;align-self:center}
+.hero-agent img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #e9d3a6}
+.hero-agent b{display:block;font-size:14px;letter-spacing:.06em}.hero-agent small{display:block;font-size:12px;color:#e9d3a6;letter-spacing:.04em}
+.hero-center{display:flex;flex-direction:column}
+.quick{padding:34px 0!important}
+.quick-card{max-width:520px;margin:0 auto}
+.quick-card .fh-tag{font-size:clamp(21px,5vw,26px)}
+.consent-note{font-size:12px;color:var(--lt-sub);text-align:center;margin-top:-2px}.consent-note a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+.contact.done .consent-note{display:none}
+.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:21px}
+.time-grid div{background:#fff;padding:18px 14px;border-top:3px solid var(--gold)}
+.time-grid b{display:block;font-family:"Noto Serif TC",serif;font-size:34px;color:var(--forest);line-height:1.1}
+.time-grid b small{font-size:.45em;margin-left:3px}
+.time-grid span{display:block;font-size:12px;color:var(--bronze);letter-spacing:.08em;margin-top:6px}
+.time-grid em{display:block;font-style:normal;font-size:15px;color:var(--ink);font-weight:700;margin-top:2px}
+@media(min-width:768px){.time-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:768px){.agent-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:55px}}
 </style>
 <script>window.CFG={"endpoint": "", "pixel": "", "line_url": "https://line.me/R/ti/p/@a0110", "tel": "0966228528", "project": "仁美映序"};
@@ -686,10 +705,12 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <div class="hero-center">
 <div class="hero-logo" role="img" aria-label="仁美映序 RENMEI TYPE C"></div>
 <div class="hero-lock">
-<h1 class="hero-title">仁美崇德・洲際漢神特區</h1>
+<p class="hero-kicker">仁美崇德・洲際漢神特區</p>
+<h1 class="hero-title">不用 4,080 萬！</h1>
 <p class="hero-line"><span>朝南雙拼電梯別墅</span><i></i><span>近期成交 3 字頭</span></p>
 </div>
-<a class="btn" href="#reserve" data-track="cta_hero">搶廣告價最後 1 戶 <span class="arr">→</span></a>
+<a class="btn" href="#quick" data-track="cta_hero">免費拿廣告價＋格局圖 <span class="arr">→</span></a>
+<a class="hero-agent" href="#agent" data-track="hero_agent"><img src="assets/agent.webp" alt="" width="48" height="48"><span><b>神案先生・阿正 帶您看</b><small>連續五年千萬經紀人・最後 1 戶廣告戶</small></span></a>
 </div>
 <figure class="hero-fig">
 <img fetchpriority="high" decoding="async" width="1600" height="1200" src="assets/exterior-1600.webp" srcset="assets/exterior-800.webp 800w, assets/exterior-1600.webp 1600w" sizes="(max-width:767px) 100vw, 1160px" style="background:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoYABIAPu1ipk4ppaMiMBgMATAdiWUAsOwR/lNqeXPmyo8D+cXf/S7AAM4qggzGwI8m+ncxX21beQ08G9qFioCWRuzPtDNYoaiSWn4hFn7IP69EHT+/btyJJSS5Hw3GsASCmk8RibOyZ42a8oZh9Jr4vm3rYoLbRtimgAAA) center/cover" alt="仁美映序建築外觀渲染示意圖">
@@ -703,6 +724,23 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <div class="fact"><div class="n" data-count="2">2</div><div class="l">專屬雙層露台</div></div>
 </div>
 </div>
+<!-- 快速表單 -->
+<section class="sec dark quick" id="quick">
+<div class="wrap">
+<form id="quickForm" class="contact quick-card" novalidate>
+<p class="fh-tag">30 秒拿最後 1 戶廣告價</p>
+<p class="fh-sub">廣告價、格局圖、周邊實登一次給您，阿正 24 小時內私訊／回電給您</p>
+<input type="text" name="name" placeholder="您的稱呼" autocomplete="name" required>
+<input type="tel" name="phone" placeholder="聯絡手機（09 開頭 10 碼）" inputmode="numeric" autocomplete="tel" maxlength="10" required>
+<input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<p class="field-err" id="qPhoneErr" aria-live="polite"></p>
+<button class="btn" type="submit" style="width:100%" data-track="cta_quick">免費拿廣告價＋格局圖 <span class="arr">→</span></button>
+<p class="consent-note">送出即表示已閱讀並同意 <a href="#privacy" data-privacy>個資蒐集聲明</a></p>
+<p class="formnote" id="qNote" aria-live="polite"></p>
+<p class="form-alt">不想填表？<a href="https://line.me/R/ti/p/@a0110" target="_blank" rel="noopener" data-track="line_quick">加 LINE @a0110</a>・<a href="tel:0966228528" data-track="tel_quick">撥 0966-228-528</a></p>
+</form>
+</div>
+</section>
 <!-- 2. 地段 -->
 <section class="sec" id="location">
 <div class="wrap">
@@ -739,6 +777,16 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 </div>
 <p class="note">此為示意圖非實體拍攝，僅供參考，實際以現場狀況為主</p>
 </div>
+</div>
+</section>
+<!-- 買時間 -->
+<section class="sec paper times">
+<div class="wrap">
+<div class="eyebrow">Time Is The Luxury</div>
+<h2 class="h2">買這間，<br>其實是在買時間</h2>
+<p class="lead">孩子走路上學、傍晚去公園、週末逛百貨，都不用開車繞一大圈。每天省下的十幾分鐘，住十年就是好幾天的家庭時間。</p>
+<div class="time-grid"><div><b>8<small>分</small></b><span>走路・550 公尺</span><em>仁美國小</em></div><div><b>9<small>分</small></b><span>走路・700 公尺</span><em>823 紀念公園</em></div><div><b>6<small>分</small></b><span>開車・1.7 公里</span><em>漢神洲際購物廣場</em></div><div><b>9<small>分</small></b><span>開車・3.0 公里</span><em>捷運松竹站</em></div></div>
+<p class="note">Google 地圖實測（2026/12/15 傍晚尖峰時段），實際依路況而定</p>
 </div>
 </section>
 <!-- 3. 地標 -->
@@ -917,7 +965,7 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <fieldset class="room-pick"><legend>您想了解的房型</legend>
 <label><input type="radio" name="room" value="5 房"><span>5 房</span></label>
 <label><input type="radio" name="room" value="6 房"><span>6 房</span></label>
-<label><input type="radio" name="room" value="都想了解"><span>都想了解</span></label>
+<label><input type="radio" name="room" value="都想了解" checked><span>都想了解</span></label>
 </fieldset>
 <p class="field-err" id="roomErr" aria-live="polite"></p>
 <input type="text" name="name" placeholder="您的稱呼" autocomplete="name" required>
@@ -928,9 +976,9 @@ window.fbq=null;if(CFG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <input type="email" name="email" placeholder="Email（選填）" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
 <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <p class="field-err" id="emailErr" aria-live="polite"></p>
-<label class="consent"><input type="checkbox" name="consent" id="consent"><span>本人已知悉以上個人資料蒐集聲明事項 <a href="#privacy" class="privacy-link" data-privacy>隱私權聲明</a></span></label>
-<p class="field-err" id="consentErr" aria-live="polite"></p>
-<button class="btn light" type="submit" style="width:100%" data-track="cta_form">索取廣告價資料 <span class="arr">→</span></button>
+
+<button class="btn light" type="submit" style="width:100%" data-track="cta_form">免費拿廣告價＋格局圖 <span class="arr">→</span></button>
+<p class="consent-note">送出即表示已閱讀並同意 <a href="#privacy" data-privacy>個資蒐集聲明</a></p>
 
 <p class="formnote" id="formNote" aria-live="polite"></p>
 <p class="form-alt">不想填表？直接 <a href="https://line.me/R/ti/p/@a0110" target="_blank" rel="noopener" data-track="line_form">加 LINE @a0110</a> 或 <a href="tel:0966228528" data-track="tel_form">撥 0966-228-528</a></p>
@@ -1120,5 +1168,33 @@ var eid = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
 document.querySelectorAll('[data-privacy]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(d.showModal)d.showModal();else d.setAttribute('open','');});});
 d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});var c=document.getElementById('consent');if(c)c.addEventListener('change',function(){if(c.checked){c.closest('.consent').classList.remove('bad');document.getElementById('consentErr').textContent='';}});})();</script>
+<script>
+(function(){
+var f = document.getElementById('quickForm'); if (!f) return;
+var ph = f.querySelector('[name=phone]'), err = document.getElementById('qPhoneErr'), note = document.getElementById('qNote'), btn = f.querySelector('button[type=submit]');
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var nm = f.querySelector('[name=name]').value.trim(), v = ph.value.replace(/\D/g, ''); ph.value = v;
+  if (!nm) { err.textContent = '請留下您的稱呼'; f.querySelector('[name=name]').focus(); return; }
+  if (!/^09\d{8}$/.test(v)) { err.textContent = '請輸入 09 開頭的 10 碼手機號碼'; ph.classList.add('bad'); ph.focus(); return; }
+  err.textContent = ''; ph.classList.remove('bad');
+  var q = new URLSearchParams(location.search), eid = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+  var data = {project: CFG.project, event_id: eid, name: nm, phone: v, room: '快速表單', when: '', lineid: '', email: '', company: f.querySelector('[name=company]').value,
+    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', fbclid: q.get('fbclid') ? 'y' : '', ref: document.referrer.slice(0, 200), ua: navigator.userAgent.slice(0, 160)};
+  if (!CFG.endpoint) { note.textContent = '（測試模式：尚未接收件端）'; return; }
+  btn.disabled = true; note.textContent = '送出中…';
+  fetch(CFG.endpoint, {method: 'POST', headers: {'content-type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) throw new Error('bad');
+      if (typeof track === 'function') track('generate_lead', {form: 'quick', event_id: eid});
+      if (typeof fbq === 'function') fbq('track', 'Lead', {content_name: CFG.project}, {eventID: eid});
+      f.classList.add('done');
+      note.innerHTML = '已收到！阿正會在 24 小時內與您聯繫。<br><a class="btn" style="margin-top:12px;width:100%" href="' + CFG.line_url + '" target="_blank" rel="noopener">加 LINE 先收資料 →</a>';
+    })
+    .catch(function(){ btn.disabled = false; note.innerHTML = '送出沒有成功，請再按一次，或直接 <a href="' + CFG.line_url + '" target="_blank" rel="noopener">加 LINE</a>／<a href="tel:' + CFG.tel + '">撥電話</a> 給阿正。'; });
+});
+})();
+</script>
 </body>
 </html>
