@@ -16,3 +16,6 @@
 | Threads | https://gary19940110.github.io/landing-pages/renmei/?utm_source=threads&utm_medium=post&utm_campaign=renmei |
 
 IG 留言、YouTube Shorts 留言／說明欄的連結點不開 → 這兩處用留言關鍵字＋自動私訊帶連結。
+
+## 物件資料頁（給客人看，不放同業聯絡）
+- `info/shuigangqin/`：水鋼琴 3F 三房平車 898萬 → https://gary19940110.github.io/landing-pages/info/shuigangqin/
