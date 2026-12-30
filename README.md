@@ -19,3 +19,4 @@ IG 留言、YouTube Shorts 留言／說明欄的連結點不開 → 這兩處用
 
 ## 物件資料頁（給客人看，不放同業聯絡）
 - `info/shuigangqin/`：水鋼琴 3F 三房平車 898萬 → https://gary19940110.github.io/landing-pages/info/shuigangqin/
+- `info/zhixingfu/`：大毅植幸福 朝南3房平車 相簿（不放價格，改價不用改頁） → https://gary19940110.github.io/landing-pages/info/zhixingfu/
